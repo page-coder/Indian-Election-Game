@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Indian Election Game</title><link rel="stylesheet" href="css/style.css"></head><body>
+
+<section id="open" class="scr on"><div>
+<svg viewBox="0 0 400 120" fill="none" stroke="#fff" stroke-width="2"><path d="M20 110h360M40 110V70h320v40M60 70V50h280v20M170 50c0-30 60-30 60 0M200 20v-12M80 110V80M120 110V80M160 110V80M240 110V80M280 110V80M320 110V80"/></svg>
+<h1>Become Prime Minister</h1>
+<p>Build your political future, lead your party and earn the confidence of a nation. Every decision shapes the journey ahead.</p>
+<button class="btn" onclick="show('setup')">Begin Your Journey</button>
+<p style="margin-top:14px"><button class="btn alt" style="background:transparent;color:#fff;border-color:#fff" onclick="openSave()">Load Game</button></p>
+</div></section>
+
+<section id="setup" class="scr"><div class="wrap">
+<h1>Game Setup</h1>
+<div class="sec"><h3>Your name</h3><input type="text" id="pname" value="Your Name" maxlength="30"></div>
+<div class="sec"><h3>Choose a party</h3><div class="grid" id="parties"></div></div>
+<div class="sec" id="newp" style="display:none"><h3>Create your party</h3>
+<label>Full party name</label><input type="text" id="np_name" maxlength="50" placeholder="e.g. Rashtriya Vikas Manch">
+<label>Acronym</label><input type="text" id="np_acr" maxlength="6">
+<label>Colour</label><input type="color" id="np_col" value="#2a6f4f">
+<label>Symbol</label><div class="seg" id="np_icons"></div>
+<label>Foundation year (1951–2026)</label><input type="number" id="np_yr" min="1951" max="2026" value="2026">
+<label>Ideologies (up to 3; first picked is primary)</label><div class="chips" id="np_ideo"></div>
+<p style="font-size:13px;color:var(--mut)">Five founding MPs are created automatically: you and four generated fictional characters.</p></div>
+<div class="sec"><h3>Starting year: <span id="yv">2026</span></h3>
+<input type="range" id="yr" min="1951" max="2026" value="2026" style="width:100%"></div>
+<div class="sec"><h3>Difficulty</h3><div class="seg" id="diffs"></div></div>
+<div class="sec"><h3>Summary</h3><div id="sum"></div><p><button class="btn" id="startBtn" onclick="startGame()">Start Game</button></p></div>
+</div></section>
+
+<section id="brief" class="scr"><div class="box"><h2 id="bt"></h2><div id="bb"></div>
+<p><button class="btn" onclick="briefNext()">Continue</button> <button class="btn alt" onclick="enterHQ()">Skip Briefing</button></p></div></section>
+
+<section id="hq" class="scr">
+<div class="top"><span id="tlogo"></span><b id="tname"></b>
+<span id="tplayer"></span><span class="sp"></span><span>Funds <b id="tfund"></b></span><span>Support <b id="tsup"></b></span><span id="tdate"></span><span id="clock"></span>
+<button class="btn alt" onclick="notif()">Notifications (<span id="nc">0</span>)</button>
+<button class="btn alt" onclick="openSave()">Save</button><button class="btn alt" onclick="openSettings()">Settings</button></div>
+<div class="body"><nav id="nav"></nav><main id="main"></main></div></section>
+
+<div class="modal" id="modal"><div id="mbody"></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/world.js"></script>
+<script src="js/hq.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/save.js"></script>
+<script src="js/main.js"></script>
+</body></html>
